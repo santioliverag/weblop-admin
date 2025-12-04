@@ -1,0 +1,152 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nueva Empresa - Weblop Admin{% endblock %}
+
+{% block page_header %}Nueva Empresa{% endblock %}
+{% block breadcrumb_items %}
+    <li class="breadcrumb-item"><a href="{{ path('app_company_index') }}">Empresas</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Nueva</li>
+{% endblock %}
+
+{% block content %}
+    <div class="mb-4">
+        <a href="{{ path('app_company_index') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i>
+            Volver a Empresas
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="stat-card">
+                <h2 class="mb-4">
+                    <i class="bi bi-building me-2"></i>
+                    Crear Nueva Empresa
+                </h2>
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">
+                            <i class="bi bi-building me-1"></i>
+                            Nombre de la Empresa *
+                        </label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="name" 
+                               name="name" 
+                               required 
+                               placeholder="Ej: Mi Empresa SA"
+                               autofocus>
+                        <small class="text-muted">Nombre completo de la empresa</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="slug" class="form-label">
+                            <i class="bi bi-link-45deg me-1"></i>
+                            Slug *
+                        </label>
+                        <input type="text" 
+                               class="form-control" 
+                               id="slug" 
+                               name="slug" 
+                               required 
+                               pattern="[a-z0-9-]+"
+                               placeholder="Ej: mi-empresa">
+                        <small class="text-muted">Identificador único en minúsculas y guiones (ej: mi-empresa-sa)</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="logo" class="form-label">
+                            <i class="bi bi-image me-1"></i>
+                            Logo (URL)
+                        </label>
+                        <input type="url" 
+                               class="form-control" 
+                               id="logo" 
+                               name="logo" 
+                               placeholder="https://ejemplo.com/logo.png">
+                        <small class="text-muted">URL completa del logo de la empresa</small>
+                    </div>
+
+                    <div class="mb-4">
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" 
+                                   type="checkbox" 
+                                   id="isActive" 
+                                   name="isActive" 
+                                   value="1" 
+                                   checked>
+                            <label class="form-check-label" for="isActive">
+                                <i class="bi bi-check-circle me-1"></i>
+                                Empresa Activa
+                            </label>
+                        </div>
+                        <small class="text-muted">Las empresas inactivas no podrán acceder al sistema</small>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="bi bi-save me-2"></i>
+                            Crear Empresa
+                        </button>
+                        <a href="{{ path('app_company_index') }}" class="btn btn-outline-secondary">
+                            Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="stat-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                <h5 class="mb-3">
+                    <i class="bi bi-info-circle me-2"></i>
+                    Información
+                </h5>
+                <ul class="list-unstyled">
+                    <li class="mb-2">
+                        <i class="bi bi-check2 me-2"></i>
+                        El nombre debe ser único
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-check2 me-2"></i>
+                        El slug se usa en URLs
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-check2 me-2"></i>
+                        Solo minúsculas y guiones
+                    </li>
+                    <li class="mb-2">
+                        <i class="bi bi-check2 me-2"></i>
+                        El logo es opcional
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+// Auto-generate slug from name
+document.getElementById('name').addEventListener('input', function(e) {
+    const slugInput = document.getElementById('slug');
+    if (!slugInput.value || slugInput.dataset.autoGenerated === 'true') {
+        const slug = e.target.value
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .replace(/[^a-z0-9]+/g, '-')
+            .replace(/^-+|-+$/g, '');
+        slugInput.value = slug;
+        slugInput.dataset.autoGenerated = 'true';
+    }
+});
+
+document.getElementById('slug').addEventListener('input', function() {
+    this.dataset.autoGenerated = 'false';
+});
+</script>
+{% endblock %}

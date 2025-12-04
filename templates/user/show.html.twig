@@ -1,0 +1,108 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ user.email }}{% endblock %}
+{% block breadcrumb_items %}
+    <li class="breadcrumb-item"><a href="{{ path('app_user_index') }}">Usuarios</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ user.email }}</li>
+{% endblock %}
+{% block content %}
+    <div class="mb-4">
+        <a href="{{ path('app_user_index') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i>Volver
+        </a>
+    </div>
+    
+    <div class="stat-card">
+        <div class="d-flex justify-content-between align-items-start mb-4">
+            <div>
+                <h2 class="mb-2"><i class="bi bi-person me-2"></i>{{ user.email }}</h2>
+                <div class="d-flex gap-2">
+                    {% for role in user.roles %}
+                        {% if role == 'ROLE_SUPER_ADMIN' %}
+                            <span class="badge bg-danger">Super Admin</span>
+                        {% elseif role == 'ROLE_CLIENT_ADMIN' %}
+                            <span class="badge bg-primary">Client Admin</span>
+                        {% else %}
+                            <span class="badge bg-secondary">{{ role }}</span>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="btn-group">
+                <a href="{{ path('app_user_edit', {id: user.id}) }}" class="btn btn-warning">
+                    <i class="bi bi-pencil me-2"></i>Editar
+                </a>
+                <button onclick="if(confirm('¿Está seguro de eliminar este usuario?')){document.getElementById('deleteForm').submit();}" class="btn btn-danger">
+                    <i class="bi bi-trash me-2"></i>Eliminar
+                </button>
+            </div>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="row">
+            <div class="col-md-6">
+                <h5 class="mb-3"><i class="bi bi-person-badge me-2"></i>Información del Usuario</h5>
+                <table class="table table-sm">
+                    <tbody>
+                        <tr>
+                            <th width="30%"><i class="bi bi-envelope me-2"></i>Email:</th>
+                            <td><a href="mailto:{{ user.email }}">{{ user.email }}</a></td>
+                        </tr>
+                        <tr>
+                            <th><i class="bi bi-shield-check me-2"></i>Roles:</th>
+                            <td>
+                                {% for role in user.roles %}
+                                    {% if role == 'ROLE_SUPER_ADMIN' %}
+                                        <span class="badge bg-danger">Super Admin</span>
+                                    {% elseif role == 'ROLE_CLIENT_ADMIN' %}
+                                        <span class="badge bg-primary">Client Admin</span>
+                                    {% else %}
+                                        <span class="badge bg-secondary">{{ role }}</span>
+                                    {% endif %}
+                                {% endfor %}
+                            </td>
+                        </tr>
+                        {% if user.company %}
+                        <tr>
+                            <th><i class="bi bi-building me-2"></i>Empresa:</th>
+                            <td>{{ user.company.name ?? 'N/A' }}</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="col-md-6">
+                <h5 class="mb-3"><i class="bi bi-clock-history me-2"></i>Información de Registro</h5>
+                <table class="table table-sm">
+                    <tbody>
+                        {% if user.createdAt %}
+                        <tr>
+                            <th width="30%">Creado:</th>
+                            <td>{{ user.createdAt|date('d/m/Y H:i') }}</td>
+                        </tr>
+                        {% endif %}
+                        {% if user.updatedAt %}
+                        <tr>
+                            <th>Actualizado:</th>
+                            <td>{{ user.updatedAt|date('d/m/Y H:i') }}</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+                
+                <div class="alert alert-info mt-3">
+                    <i class="bi bi-info-circle me-2"></i>
+                    <strong>Permisos:</strong>
+                    {% if 'ROLE_SUPER_ADMIN' in user.roles %}
+                        Este usuario tiene acceso completo al sistema.
+                    {% else %}
+                        Este usuario puede gestionar el contenido de su empresa.
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <form id="deleteForm" method="post" action="{{ path('app_user_delete', {id: user.id}) }}" style="display:none;"></form>
+{% endblock %}

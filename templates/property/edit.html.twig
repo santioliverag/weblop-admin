@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+{% block title %}Editar Propiedad{% endblock %}
+{% block breadcrumb_items %}
+    <li class="breadcrumb-item"><a href="{{ path('app_property_index') }}">Propiedades</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Editar</li>
+{% endblock %}
+{% block content %}
+    <div class="mb-4"><a href="{{ path('app_property_index') }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-2"></i>Volver</a></div>
+    <div class="stat-card col-lg-8">
+        <h2 class="mb-4">Editar Propiedad</h2>
+        <form method="post">
+            <div class="mb-3"><label class="form-label">Título *</label><input type="text" class="form-control" name="title" value="{{ property.title }}" required></div>
+            <div class="mb-3"><label class="form-label">Descripción *</label><textarea class="form-control" name="description" rows="5" required>{{ property.description }}</textarea></div>
+            <div class="mb-3">
+                <label class="form-label">Tipo *</label>
+                <select class="form-select" name="type" required>
+                    <option value="sale" {% if property.type == 'sale' %}selected{% endif %}>Venta</option>
+                    <option value="rent" {% if property.type == 'rent' %}selected{% endif %}>Alquiler</option>
+                    <option value="temp_rent" {% if property.type == 'temp_rent' %}selected{% endif %}>Alquiler Temporal</option>
+                </select>
+            </div>
+            <div class="mb-3"><label class="form-label">Precio *</label><input type="number" step="0.01" class="form-control" name="price" value="{{ property.price }}" required></div>
+            <div class="mb-3"><label class="form-label">Dirección *</label><input type="text" class="form-control" name="address" value="{{ property.address }}" required></div>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-save me-2"></i>Guardar</button>
+        </form>
+    </div>
+{% endblock %}

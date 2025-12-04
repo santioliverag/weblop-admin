@@ -1,0 +1,155 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ company.name }} - Weblop Admin{% endblock %}
+
+{% block page_header %}{{ company.name }}{% endblock %}
+{% block breadcrumb_items %}
+    <li class="breadcrumb-item"><a href="{{ path('app_company_index') }}">Empresas</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ company.name }}</li>
+{% endblock %}
+
+{% block content %}
+    <div class="mb-4">
+        <a href="{{ path('app_company_index') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i>
+            Volver a Empresas
+        </a>
+        <a href="{{ path('app_company_edit', {id: company.id}) }}" class="btn btn-warning">
+            <i class="bi bi-pencil me-2"></i>
+            Editar
+        </a>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="stat-card">
+                <div class="d-flex align-items-start mb-4">
+                    {% if company.logo %}
+                        <img src="{{ company.logo }}" alt="{{ company.name }}" class="rounded me-3" style="width: 100px; height: 100px; object-fit: cover;">
+                    {% else %}
+                        <div class="rounded me-3 d-flex align-items-center justify-content-center" style="width: 100px; height: 100px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-size: 2.5rem; font-weight: 600;">
+                            {{ company.name|first|upper }}
+                        </div>
+                    {% endif %}
+                    <div class="flex-grow-1">
+                        <h2 class="mb-2">{{ company.name }}</h2>
+                        <p class="text-muted mb-2">
+                            <i class="bi bi-link-45deg me-1"></i>
+                            <code>{{ company.slug }}</code>
+                        </p>
+                        {% if company.isActive %}
+                            <span class="badge bg-success">
+                                <i class="bi bi-check-circle me-1"></i>
+                                Activa
+                            </span>
+                        {% else %}
+                            <span class="badge bg-secondary">
+                                <i class="bi bi-x-circle me-1"></i>
+                                Inactiva
+                            </span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <h5 class="mb-3">
+                    <i class="bi bi-info-circle me-2"></i>
+                    Detalles
+                </h5>
+                <dl class="row">
+                    <dt class="col-sm-3">ID:</dt>
+                    <dd class="col-sm-9"><code>{{ company.id }}</code></dd>
+                    
+                    <dt class="col-sm-3">Nombre:</dt>
+                    <dd class="col-sm-9">{{ company.name }}</dd>
+                    
+                    <dt class="col-sm-3">Slug:</dt>
+                    <dd class="col-sm-9"><code>{{ company.slug }}</code></dd>
+                    
+                    <dt class="col-sm-3">Logo:</dt>
+                    <dd class="col-sm-9">
+                        {% if company.logo %}
+                            <a href="{{ company.logo }}" target="_blank">{{ company.logo }}</a>
+                        {% else %}
+                            <span class="text-muted">Sin logo</span>
+                        {% endif %}
+                    </dd>
+                    
+                    <dt class="col-sm-3">Estado:</dt>
+                    <dd class="col-sm-9">
+                        {% if company.isActive %}
+                            <span class="text-success">Activa</span>
+                        {% else %}
+                            <span class="text-secondary">Inactiva</span>
+                        {% endif %}
+                    </dd>
+                    
+                    <dt class="col-sm-3">Creada:</dt>
+                    <dd class="col-sm-9">{{ company.createdAt|date('d/m/Y H:i:s') }}</dd>
+                    
+                    <dt class="col-sm-3">Actualizada:</dt>
+                    <dd class="col-sm-9">{{ company.updatedAt|date('d/m/Y H:i:s') }}</dd>
+                </dl>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="stat-card">
+                <h5 class="mb-3">
+                    <i class="bi bi-gear me-2"></i>
+                    Acciones
+                </h5>
+                <div class="d-grid gap-2">
+                    <a href="{{ path('app_company_edit', {id: company.id}) }}" class="btn btn-warning">
+                        <i class="bi bi-pencil me-2"></i>
+                        Editar Empresa
+                    </a>
+                    <button type="button" class="btn btn-danger" onclick="confirmDelete()">
+                        <i class="bi bi-trash me-2"></i>
+                        Eliminar Empresa
+                    </button>
+                </div>
+            </div>
+
+            <div class="stat-card mt-3" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                <h6 class="mb-3">
+                    <i class="bi bi-link-45deg me-2"></i>
+                    Enlaces Relacionados
+                </h6>
+                <div class="d-grid gap-2">
+                    <a href="{{ path('app_user_index') }}?company={{ company.id }}" class="btn btn-light btn-sm">
+                        <i class="bi bi-people me-1"></i>
+                        Ver Usuarios
+                    </a>
+                    <a href="{{ path('app_branch_index') }}?company={{ company.id }}" class="btn btn-light btn-sm">
+                        <i class="bi bi-geo-alt me-1"></i>
+                        Ver Sucursales
+                    </a>
+                    <a href="{{ path('app_news_index') }}?company={{ company.id }}" class="btn btn-light btn-sm">
+                        <i class="bi bi-newspaper me-1"></i>
+                        Ver Novedades
+                    </a>
+                    <a href="{{ path('app_property_index') }}?company={{ company.id }}" class="btn btn-light btn-sm">
+                        <i class="bi bi-house me-1"></i>
+                        Ver Propiedades
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Form (hidden) -->
+    <form id="deleteForm" method="post" action="{{ path('app_company_delete', {id: company.id}) }}" style="display: none;">
+    </form>
+{% endblock %}
+
+{% block javascripts %}
+<script>
+function confirmDelete() {
+    if (confirm('¿Estás seguro de que deseas eliminar esta empresa?\n\nEsta acción no se puede deshacer y eliminará todos los datos relacionados.')) {
+        document.getElementById('deleteForm').submit();
+    }
+}
+</script>
+{% endblock %}

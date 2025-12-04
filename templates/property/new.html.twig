@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+{% block title %}Nueva Propiedad{% endblock %}
+{% block breadcrumb_items %}
+    <li class="breadcrumb-item"><a href="{{ path('app_property_index') }}">Propiedades</a></li>
+    <li class="breadcrumb-item active" aria-current="page">Nueva</li>
+{% endblock %}
+{% block content %}
+    <div class="mb-4"><a href="{{ path('app_property_index') }}" class="btn btn-outline-secondary"><i class="bi bi-arrow-left me-2"></i>Volver</a></div>
+    <div class="stat-card col-lg-8">
+        <h2 class="mb-4">Nueva Propiedad</h2>
+        <form method="post">
+            <div class="mb-3"><label class="form-label">Título *</label><input type="text" class="form-control" name="title" required></div>
+            <div class="mb-3"><label class="form-label">Descripción *</label><textarea class="form-control" name="description" rows="5" required></textarea></div>
+            <div class="mb-3">
+                <label class="form-label">Tipo *</label>
+                <select class="form-select" name="type" required>
+                    <option value="sale">Venta</option>
+                    <option value="rent">Alquiler</option>
+                    <option value="temp_rent">Alquiler Temporal</option>
+                </select>
+            </div>
+            <div class="mb-3"><label class="form-label">Precio *</label><input type="number" step="0.01" class="form-control" name="price" required></div>
+            <div class="mb-3"><label class="form-label">Dirección *</label><input type="text" class="form-control" name="address" required></div>
+            <div class="mb-3">
+                <label class="form-label">Empresa *</label>
+                <select class="form-select" name="company" required>
+                    <option value="">Seleccionar...</option>
+                    {% for company in companies %}<option value="{{ company.id }}">{{ company.name }}</option>{% endfor %}
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-save me-2"></i>Crear</button>
+        </form>
+    </div>
+{% endblock %}

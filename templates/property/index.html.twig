@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+{% block title %}Propiedades{% endblock %}
+{% block page_header %}Propiedades{% endblock %}
+{% block breadcrumb_items %}
+    <li class="breadcrumb-item active" aria-current="page">Propiedades</li>
+{% endblock %}
+{% block content %}
+    <div class="d-flex justify-content-between mb-4">
+        <h1 class="page-title mb-0"><i class="bi bi-house me-2"></i>Propiedades</h1>
+        <a href="{{ path('app_property_new') }}" class="btn btn-primary"><i class="bi bi-plus-circle me-2"></i>Nueva Propiedad</a>
+    </div>
+    <div class="stat-card">
+        {% if properties is empty %}
+            <div class="text-center py-5">
+                <i class="bi bi-house" style="font-size: 4rem; color: #cbd5e1;"></i>
+                <h4 class="mt-3 text-muted">No hay propiedades</h4>
+            </div>
+        {% else %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead><tr><th>Título</th><th>Tipo</th><th>Precio</th><th>Dirección</th><th class="text-end">Acciones</th></tr></thead>
+                    <tbody>
+                        {% for property in properties %}
+                            <tr>
+                                <td><strong>{{ property.title }}</strong></td>
+                                <td><span class="badge bg-success">{{ property.type }}</span></td>
+                                <td>${{ property.price }}</td>
+                                <td>{{ property.address }}</td>
+                                <td class="text-end">
+                                    <a href="{{ path('app_property_show', {id: property.id}) }}" class="btn btn-sm btn-outline-info"><i class="bi bi-eye"></i></a>
+                                    <a href="{{ path('app_property_edit', {id: property.id}) }}" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                                    <button onclick="if(confirm('¿Eliminar?')){document.getElementById('df{{ property.id }}').submit();}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                    <form id="df{{ property.id }}" method="post" action="{{ path('app_property_delete', {id: property.id}) }}" style="display:none;"></form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

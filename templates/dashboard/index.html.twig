@@ -1,0 +1,142 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Dashboard - Weblop Admin{% endblock %}
+
+{% block page_header %}Dashboard{% endblock %}
+
+{% block content %}
+    <h1 class="page-title">
+        <i class="bi bi-speedometer2 me-2"></i>
+        Dashboard
+    </h1>
+    
+    <div class="row g-4 mb-4">
+        <!-- Companies Card -->
+        <div class="col-md-6 col-lg-4">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <i class="bi bi-building text-white"></i>
+                </div>
+                <h3 class="mb-1">{{ stats.companies }}</h3>
+                <p class="text-muted mb-0">Empresas</p>
+                <a href="{{ path('app_company_index') }}" class="stretched-link"></a>
+            </div>
+        </div>
+        
+        <!-- Users Card -->
+        <div class="col-md-6 col-lg-4">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <i class="bi bi-people text-white"></i>
+                </div>
+                <h3 class="mb-1">{{ stats.users }}</h3>
+                <p class="text-muted mb-0">Usuarios</p>
+                <a href="{{ path('app_user_index') }}" class="stretched-link"></a>
+            </div>
+        </div>
+        
+        <!-- Branches Card -->
+        <div class="col-md-6 col-lg-4">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <i class="bi bi-geo-alt text-white"></i>
+                </div>
+                <h3 class="mb-1">{{ stats.branches }}</h3>
+                <p class="text-muted mb-0">Sucursales</p>
+                <a href="{{ path('app_branch_index') }}" class="stretched-link"></a>
+            </div>
+        </div>
+        
+        <!-- News Card -->
+        <div class="col-md-6 col-lg-4">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                    <i class="bi bi-newspaper text-white"></i>
+                </div>
+                <h3 class="mb-1">{{ stats.news }}</h3>
+                <p class="text-muted mb-0">Novedades</p>
+                <a href="{{ path('app_news_index') }}" class="stretched-link"></a>
+            </div>
+        </div>
+        
+        <!-- Properties Card -->
+        <div class="col-md-6 col-lg-4">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <i class="bi bi-house text-white"></i>
+                </div>
+                <h3 class="mb-1">{{ stats.properties }}</h3>
+                <p class="text-muted mb-0">Propiedades</p>
+                <a href="{{ path('app_property_index') }}" class="stretched-link"></a>
+            </div>
+        </div>
+        
+        <!-- Quick Actions Card -->
+        <div class="col-md-6 col-lg-4">
+            <div class="stat-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white;">
+                <div class="stat-icon" style="background: rgba(255,255,255,0.2);">
+                    <i class="bi bi-plus-circle text-white"></i>
+                </div>
+                <h5 class="mb-3">Acciones Rápidas</h5>
+                <div class="d-grid gap-2">
+                    <a href="{{ path('app_company_new') }}" class="btn btn-light btn-sm">
+                        <i class="bi bi-building me-1"></i> Nueva Empresa
+                    </a>
+                    <a href="{{ path('app_news_new') }}" class="btn btn-light btn-sm">
+                        <i class="bi bi-newspaper me-1"></i> Nueva Novedad
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Welcome Section -->
+    <div class="row">
+        <div class="col-12">
+            <div class="stat-card">
+                <h4 class="mb-3">
+                    <i class="bi bi-info-circle me-2"></i>
+                    Bienvenido al Panel de Administración
+                </h4>
+                <p class="text-muted mb-0">
+                    Estás conectado como <strong>{{ user.email }}</strong>.
+                    {% if 'ROLE_SUPER_ADMIN' in user.roles %}
+                        Tienes acceso completo al sistema como <span class="badge bg-primary">Super Admin</span>.
+                    {% else %}
+                        Puedes gestionar el contenido de tu empresa como <span class="badge bg-info">Client Admin</span>.
+                    {% endif %}
+                </p>
+                <hr class="my-3">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h6><i class="bi bi-check-circle text-success me-2"></i>Sistema Multi-Tenant</h6>
+                        <p class="text-muted small">Gestiona múltiples empresas desde un solo panel</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h6><i class="bi bi-shield-check text-success me-2"></i>Conexión Segura</h6>
+                        <p class="text-muted small">Autenticación JWT con la API de Weblop</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+<style>
+    .stat-card {
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .stat-card .stretched-link::after {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1;
+        content: "";
+    }
+</style>
+{% endblock %}

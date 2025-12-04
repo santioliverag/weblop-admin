@@ -1,0 +1,84 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ news.title }}{% endblock %}
+{% block breadcrumb_items %}
+    <li class="breadcrumb-item"><a href="{{ path('app_news_index') }}">Novedades</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ news.title }}</li>
+{% endblock %}
+{% block content %}
+    <div class="mb-4">
+        <a href="{{ path('app_news_index') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i>Volver
+        </a>
+    </div>
+    
+    <div class="stat-card">
+        <div class="d-flex justify-content-between align-items-start mb-4">
+            <div>
+                <h2 class="mb-2">{{ news.title }}</h2>
+                <div class="d-flex gap-2">
+                    <span class="badge bg-info">{{ news.type }}</span>
+                    {% if news.price %}
+                        <span class="badge bg-success">${{ news.price }}</span>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="btn-group">
+                <a href="{{ path('app_news_edit', {id: news.id}) }}" class="btn btn-warning">
+                    <i class="bi bi-pencil me-2"></i>Editar
+                </a>
+                <button onclick="if(confirm('¿Está seguro de eliminar esta novedad?')){document.getElementById('deleteForm').submit();}" class="btn btn-danger">
+                    <i class="bi bi-trash me-2"></i>Eliminar
+                </button>
+            </div>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="row">
+            <div class="col-md-8">
+                <h5 class="mb-3"><i class="bi bi-file-text me-2"></i>Contenido</h5>
+                <div class="p-3 bg-light rounded">
+                    {{ news.content|nl2br }}
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <h5 class="mb-3"><i class="bi bi-info-circle me-2"></i>Información</h5>
+                <table class="table table-sm">
+                    <tbody>
+                        <tr>
+                            <th width="40%">Tipo:</th>
+                            <td><span class="badge bg-info">{{ news.type }}</span></td>
+                        </tr>
+                        {% if news.price %}
+                        <tr>
+                            <th>Precio:</th>
+                            <td><strong>${{ news.price }}</strong></td>
+                        </tr>
+                        {% endif %}
+                        {% if news.company %}
+                        <tr>
+                            <th>Empresa:</th>
+                            <td>{{ news.company.name ?? 'N/A' }}</td>
+                        </tr>
+                        {% endif %}
+                        {% if news.createdAt %}
+                        <tr>
+                            <th>Creado:</th>
+                            <td>{{ news.createdAt|date('d/m/Y H:i') }}</td>
+                        </tr>
+                        {% endif %}
+                        {% if news.updatedAt %}
+                        <tr>
+                            <th>Actualizado:</th>
+                            <td>{{ news.updatedAt|date('d/m/Y H:i') }}</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <form id="deleteForm" method="post" action="{{ path('app_news_delete', {id: news.id}) }}" style="display:none;"></form>
+{% endblock %}

@@ -1,0 +1,89 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ branch.name }}{% endblock %}
+{% block breadcrumb_items %}
+    <li class="breadcrumb-item"><a href="{{ path('app_branch_index') }}">Sucursales</a></li>
+    <li class="breadcrumb-item active" aria-current="page">{{ branch.name }}</li>
+{% endblock %}
+{% block content %}
+    <div class="mb-4">
+        <a href="{{ path('app_branch_index') }}" class="btn btn-outline-secondary">
+            <i class="bi bi-arrow-left me-2"></i>Volver
+        </a>
+    </div>
+    
+    <div class="stat-card">
+        <div class="d-flex justify-content-between align-items-start mb-4">
+            <div>
+                <h2 class="mb-2"><i class="bi bi-geo-alt me-2"></i>{{ branch.name }}</h2>
+            </div>
+            <div class="btn-group">
+                <a href="{{ path('app_branch_edit', {id: branch.id}) }}" class="btn btn-warning">
+                    <i class="bi bi-pencil me-2"></i>Editar
+                </a>
+                <button onclick="if(confirm('¿Está seguro de eliminar esta sucursal?')){document.getElementById('deleteForm').submit();}" class="btn btn-danger">
+                    <i class="bi bi-trash me-2"></i>Eliminar
+                </button>
+            </div>
+        </div>
+
+        <hr class="my-4">
+
+        <div class="row">
+            <div class="col-md-6">
+                <h5 class="mb-3"><i class="bi bi-info-circle me-2"></i>Información de Contacto</h5>
+                <table class="table table-sm">
+                    <tbody>
+                        <tr>
+                            <th width="30%"><i class="bi bi-building me-2"></i>Nombre:</th>
+                            <td><strong>{{ branch.name }}</strong></td>
+                        </tr>
+                        <tr>
+                            <th><i class="bi bi-geo-alt me-2"></i>Dirección:</th>
+                            <td>{{ branch.address }}</td>
+                        </tr>
+                        {% if branch.phone %}
+                        <tr>
+                            <th><i class="bi bi-telephone me-2"></i>Teléfono:</th>
+                            <td>{{ branch.phone }}</td>
+                        </tr>
+                        {% endif %}
+                        {% if branch.email %}
+                        <tr>
+                            <th><i class="bi bi-envelope me-2"></i>Email:</th>
+                            <td><a href="mailto:{{ branch.email }}">{{ branch.email }}</a></td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="col-md-6">
+                <h5 class="mb-3"><i class="bi bi-building me-2"></i>Información General</h5>
+                <table class="table table-sm">
+                    <tbody>
+                        {% if branch.company %}
+                        <tr>
+                            <th width="30%">Empresa:</th>
+                            <td>{{ branch.company.name ?? 'N/A' }}</td>
+                        </tr>
+                        {% endif %}
+                        {% if branch.createdAt %}
+                        <tr>
+                            <th>Creado:</th>
+                            <td>{{ branch.createdAt|date('d/m/Y H:i') }}</td>
+                        </tr>
+                        {% endif %}
+                        {% if branch.updatedAt %}
+                        <tr>
+                            <th>Actualizado:</th>
+                            <td>{{ branch.updatedAt|date('d/m/Y H:i') }}</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <form id="deleteForm" method="post" action="{{ path('app_branch_delete', {id: branch.id}) }}" style="display:none;"></form>
+{% endblock %}

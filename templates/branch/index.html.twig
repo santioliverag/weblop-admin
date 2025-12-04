@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+{% block title %}Sucursales{% endblock %}
+{% block page_header %}Sucursales{% endblock %}
+{% block breadcrumb_items %}
+    <li class="breadcrumb-item active" aria-current="page">Sucursales</li>
+{% endblock %}
+{% block content %}
+    <div class="d-flex justify-content-between mb-4">
+        <h1 class="page-title mb-0"><i class="bi bi-geo-alt me-2"></i>Sucursales</h1>
+        <a href="{{ path('app_branch_new') }}" class="btn btn-primary"><i class="bi bi-plus-circle me-2"></i>Nueva Sucursal</a>
+    </div>
+    <div class="stat-card">
+        {% if branches is empty %}
+            <div class="text-center py-5">
+                <i class="bi bi-geo-alt" style="font-size: 4rem; color: #cbd5e1;"></i>
+                <h4 class="mt-3 text-muted">No hay sucursales</h4>
+            </div>
+        {% else %}
+            <div class="table-responsive">
+                <table class="table table-hover">
+                    <thead><tr><th>Nombre</th><th>Dirección</th><th>Teléfono</th><th>Email</th><th class="text-end">Acciones</th></tr></thead>
+                    <tbody>
+                        {% for branch in branches %}
+                            <tr>
+                                <td><strong>{{ branch.name }}</strong></td>
+                                <td>{{ branch.address }}</td>
+                                <td>{{ branch.phone }}</td>
+                                <td>{{ branch.email }}</td>
+                                <td class="text-end">
+                                    <a href="{{ path('app_branch_show', {id: branch.id}) }}" class="btn btn-sm btn-outline-info"><i class="bi bi-eye"></i></a>
+                                    <a href="{{ path('app_branch_edit', {id: branch.id}) }}" class="btn btn-sm btn-outline-warning"><i class="bi bi-pencil"></i></a>
+                                    <button onclick="if(confirm('¿Eliminar?')){document.getElementById('df{{ branch.id }}').submit();}" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                    <form id="df{{ branch.id }}" method="post" action="{{ path('app_branch_delete', {id: branch.id}) }}" style="display:none;"></form>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
